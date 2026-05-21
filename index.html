@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KiyaApp — Ruang Hangat Kiya</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --rose: #F43F5E;
+    --rose-light: #FFF1F3;
+    --rose-soft: #FFE4EA;
+    --rose-mid: #FECDD3;
+    --lavender: #A78BFA;
+    --lavender-light: #F5F3FF;
+    --teal: #14B8A6;
+    --teal-light: #F0FDFA;
+    --amber: #F59E0B;
+    --amber-light: #FFFBEB;
+    --text: #1E1B2E;
+    --text-mid: #6B7280;
+    --text-soft: #9CA3AF;
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --border: #F3F4F6;
+    --border-mid: #E5E7EB;
+    --radius: 20px;
+    --radius-sm: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .serif { font-family: 'Playfair Display', serif; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { display: none; }
+  * { scrollbar-width: none; }
+
+  /* HEADER */
+  .header {
+    background: var(--surface);
+    padding: 52px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    font-style: italic;
+    line-height: 1.1;
+  }
+  .header-left p { font-size: 11px; color: var(--text-soft); margin-top: 2px; font-weight: 300; letter-spacing: 0.3px; }
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #ECFDF5;
+    color: #059669;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.2px;
+  }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+  .reload-btn {
+    width: 32px; height: 32px;
+    background: var(--rose-light);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rose);
+    transition: all 0.2s;
+    margin-left: 8px;
+  }
+  .reload-btn:hover { background: var(--rose-mid); }
+  .reload-btn.spinning i { animation: spin 0.8s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* MAIN */
+  main {
+    padding: 20px 16px 100px;
+    overflow-y: auto;
+  }
+  .section { display: none; animation: fadeSlide 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+  }
+
+  /* GREETING CARD */
+  .greeting-card {
+    background: linear-gradient(135deg, #FFF0F3 0%, #F0EEFF 100%);
+    border: 1.5px solid var(--rose-mid);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .greeting-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .greeting-card h2 { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; color: var(--text); }
+  .greeting-card p { font-size: 12.5px; color: var(--text-mid); margin-top: 6px; line-height: 1.7; font-weight: 300; }
+  .quote-box {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(244,63,94,0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--text-mid);
+    font-style: italic;
+    line-height: 1.6;
+    display: flex;
+    gap: 8px;
+  }
+  .quote-box i { color: var(--rose); opacity: 0.7; flex-shrink: 0; margin-top: 2px; }
+
+  /* MOOD GRID */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-left: 2px;
+  }
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mood-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 6px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .mood-btn:active { transform: scale(0.93); }
+  .mood-btn .emoji { font-size: 24px; }
+  .mood-btn span { font-size: 9.5px; font-weight: 500; color: var(--text-mid); }
+  .mood-btn.selected { border-color: var(--rose); background: var(--rose-light); box-shadow: 0 0 0 3px rgba(244,63,94,0.10); }
+
+  /* PESAN BANNER */
+  .pesan-banner {
+    background: var(--lavender-light);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .pesan-icon {
+    width: 38px; height: 38px;
+    background: rgba(167,139,250,0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lavender);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .pesan-banner h4 { font-size: 10px; font-weight: 600; color: var(--lavender); text-transform: uppercase; letter-spacing: 0.5px; }
+  .pesan-banner p { font-size: 12.5px; color: var(--text); margin-top: 3px; line-height: 1.6; font-weight: 300; }
+
+  /* EMERGENCY BTN */
+  .emergency-btn {
+    width: 100%;
+    background: var(--rose);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s;
+    box-shadow: 0 8px 24px rgba(244,63,94,0.30);
+    margin-bottom: 14px;
+  }
+  .emergency-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(244,63,94,0.35); }
+  .emergency-btn:active { transform: scale(0.98); }
+
+  /* DAILY CHECK-IN WIDGET */
+  .checkin-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .checkin-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .checkin-list { display: flex; flex-direction: column; gap: 10px; }
+  .checkin-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.2s;
+    border: 1px solid transparent;
+  }
+  .checkin-item:active { background: var(--rose-light); }
+  .checkin-item.done {
+    background: var(--rose-light);
+    border-color: rgba(244,63,94,0.15);
+  }
+  .checkin-checkbox {
+    width: 22px; height: 22px;
+    border-radius: 8px;
+    border: 2px solid var(--border-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    color: transparent;
+    transition: all 0.2s;
+  }
+  .checkin-item.done .checkin-checkbox {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: white;
+  }
+  .checkin-item span { font-size: 12.5px; font-weight: 400; color: var(--text-mid); flex: 1; }
+  .checkin-item.done span { color: var(--rose); font-weight: 500; }
+  .checkin-progress { margin-top: 12px; }
+  .checkin-progress-bar-bg { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .checkin-progress-bar { height: 100%; background: var(--rose); border-radius: 4px; transition: width 0.4s ease; }
+  .checkin-progress-text { font-size: 10px; color: var(--text-soft); margin-top: 5px; }
+
+  /* DIARY */
+  .diary-mood-row { display: flex; gap: 6px; margin-bottom: 12px; }
+  .diary-mood-btn {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+  }
+  .diary-mood-btn:hover { transform: scale(1.1); }
+  .diary-mood-btn.selected { border-color: var(--rose); background: var(--rose-light); transform: scale(1.12); }
+  .diary-textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+  .diary-textarea:focus { border-color: var(--rose); background: white; }
+  .diary-textarea::placeholder { color: var(--text-soft); }
+  .btn-primary {
+    width: 100%;
+    background: var(--rose);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.2px;
+  }
+  .btn-primary:hover { background: #E11D48; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary {
+    background: var(--bg);
+    color: var(--text-mid);
+    border: 1.5px solid var(--border-mid);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+  }
+  .btn-secondary:hover { background: var(--border); }
+
+  /* DIARY TIMELINE */
+  .timeline-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .timeline-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .timeline-date { font-size: 10px; color: var(--text-soft); font-weight: 500; }
+  .timeline-emoji { font-size: 20px; }
+  .timeline-content { font-size: 12.5px; color: var(--text-mid); line-height: 1.7; font-weight: 300; white-space: pre-line; }
+
+  /* AI CHAT (NEW FEATURE) */
+  .chat-container {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    min-height: 200px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .chat-bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .chat-bubble.user {
+    background: var(--rose);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .chat-bubble.ai {
+    background: white;
+    color: var(--text);
+    align-self: flex-start;
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+  }
+  .chat-bubble.typing { background: white; border: 1px solid var(--border); }
+  .typing-dots { display: flex; gap: 4px; padding: 4px 2px; }
+  .typing-dots span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text-soft);
+    animation: bounce 1.2s infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+  .chat-input-row { display: flex; gap: 8px; align-items: flex-end; }
+  .chat-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--bg);
+    resize: none;
+    max-height: 80px;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .chat-input:focus { border-color: var(--rose); background: white; }
+  .chat-send-btn {
+    width: 40px; height: 40px;
+    background: var(--rose);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .chat-send-btn:disabled { background: var(--border-mid); cursor: not-allowed; }
+  .chat-send-btn:hover:not(:disabled) { background: #E11D48; }
+
+  /* UNTUK KIYA */
+  .letter-card {
+    background: linear-gradient(135deg, #FFF9F9 0%, #F8F5FF 100%);
+    border: 1.5px solid rgba(244,63,94,0.12);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-num {
+    position: absolute;
+    top: 16px; right: 16px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--rose);
+    background: var(--rose-light);
+    padding: 3px 8px;
+    border-radius: 100px;
+  }
+  .letter-label { font-size: 10px; color: var(--rose); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .letter-text { font-size: 13px; color: var(--text); line-height: 1.75; font-weight: 300; }
+  .letter-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rose-soft); }
+  .letter-date { font-size: 10px; color: var(--text-soft); }
+  .copy-btn {
+    font-size: 10px; font-weight: 600; color: var(--rose);
+    background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 4px;
+    font-family: inherit;
+  }
+
+  /* TTS */
+  .tts-box {
+    background: var(--lavender-light);
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .tts-box h3 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .tts-box p { font-size: 11.5px; color: var(--text-mid); line-height: 1.6; margin-bottom: 12px; font-weight: 300; }
+  .tts-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid rgba(167,139,250,0.3);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 12.5px;
+    background: white;
+    outline: none;
+    resize: none;
+    margin-bottom: 10px;
+    color: var(--text);
+    transition: border-color 0.2s;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .tts-textarea:focus { border-color: var(--lavender); }
+  .tts-btns { display: flex; gap: 8px; }
+  .btn-lavender {
+    flex: 1;
+    background: var(--lavender);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-lavender:hover { background: #8B5CF6; }
+  .btn-lavender:disabled { opacity: 0.6; cursor: not-allowed; }
+  .play-btn {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-mid);
+    background: white;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--text-mid);
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .play-btn:not(:disabled):hover { background: var(--lavender-light); border-color: var(--lavender); color: var(--lavender); }
+  .play-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .audio-bar {
+    background: white;
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-top: 10px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+  .audio-bar.visible { display: flex; }
+  .audio-bar-label { font-size: 10px; color: var(--lavender); font-weight: 600; white-space: nowrap; }
+  .audio-progress-bg { flex: 1; height: 4px; background: rgba(167,139,250,0.2); border-radius: 4px; overflow: hidden; }
+  .audio-progress-fill { height: 100%; background: var(--lavender); border-radius: 4px; width: 0%; transition: width 0.1s; }
+  .audio-timer { font-size: 10px; color: var(--text-soft); font-family: monospace; }
+
+  /* MEMORY WALL */
+  .memory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .memory-card {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .memory-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .memory-info { padding: 10px; }
+  .memory-text { font-size: 11px; color: var(--text-mid); line-height: 1.5; font-weight: 300; }
+  .memory-date { font-size: 9.5px; color: var(--text-soft); margin-top: 4px; font-weight: 500; }
+
+  /* HEALING */
+  .breath-widget {
+    background: var(--teal-light);
+    border: 1px solid rgba(20,184,166,0.15);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .breath-widget h3 { font-size: 14px; font-weight: 600; color: var(--text); }
+  .breath-widget p { font-size: 11.5px; color: var(--text-mid); margin-top: 4px; margin-bottom: 24px; font-weight: 300; }
+  .breath-ring-outer {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(20,184,166,0.08);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .breath-ring {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: rgba(20,184,166,0.20);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .breath-ring-inner { width: 70px; height: 70px; border-radius: 50%; background: var(--teal); opacity: 0.7; }
+  .breath-action {
+    position: absolute;
+    font-size: 12px; font-weight: 600;
+    color: #0F766E;
+  }
+  .breath-steps { display: flex; gap: 6px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+  .breath-step {
+    font-size: 10px; font-weight: 600; color: var(--text-soft);
+    padding: 5px 10px;
+    background: white;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    transition: all 0.3s;
+  }
+  .breath-step.active { background: var(--teal); color: white; border-color: var(--teal); }
+  .btn-teal {
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    padding: 12px 28px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-teal:hover { background: #0D9488; }
+  .btn-teal:active { transform: scale(0.97); }
+  .btn-stop {
+    background: #FEF2F2; color: #DC2626;
+    border: 1.5px solid #FCA5A5;
+  }
+  .btn-stop:hover { background: #FEE2E2; }
+
+  /* SOUND PLAYER */
+  .sound-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .sound-icon { font-size: 22px; flex-shrink: 0; }
+  .sound-info { flex: 1; }
+  .sound-info h4 { font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .sound-info p { font-size: 10.5px; color: var(--text-soft); margin-top: 2px; }
+  .sound-play-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal);
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  .sound-play-btn:hover, .sound-play-btn.playing {
+    background: var(--teal); color: white;
+  }
+
+  /* HEALING QUOTE */
+  .quote-healing {
+    background: var(--amber-light);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-healing::after {
+    content: '✦';
+    position: absolute; right: 16px; bottom: 10px;
+    font-size: 40px; color: rgba(245,158,11,0.1);
+  }
+  .quote-healing p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: #78350F; line-height: 1.7; }
+  .quote-healing button { margin-top: 12px; background: none; border: none; cursor: pointer; font-size: 11px; color: #92400E; font-family: inherit; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+
+  /* PROGRESS */
+  .calendar-grid-header { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin-bottom: 6px; }
+  .cal-day-label { font-size: 9.5px; font-weight: 600; color: var(--text-soft); text-align: center; text-transform: uppercase; }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; }
+  .cal-cell {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+    color: var(--text-mid);
+    border: 1.5px solid var(--border);
+    position: relative;
+  }
+  .cal-cell.has-mood { border-color: transparent; color: white; font-weight: 700; }
+  .cal-cell.today { box-shadow: 0 0 0 2px var(--rose); }
+  .cal-cell .mood-micro { font-size: 8px; position: absolute; bottom: 2px; }
+
+  /* STATS */
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-val { font-size: 28px; font-weight: 600; color: var(--text); font-family: 'Playfair Display', serif; }
+  .stat-label { font-size: 10.5px; color: var(--text-soft); margin-top: 2px; font-weight: 300; }
+
+  /* ACHIEVEMENTS */
+  .achievement {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+  }
+  .achievement.unlocked {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFF9F9 100%);
+    border-color: rgba(245,158,11,0.25);
+  }
+  .ach-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .achievement.unlocked .ach-icon { background: rgba(245,158,11,0.12); }
+  .ach-info { flex: 1; }
+  .ach-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .ach-desc { font-size: 10.5px; color: var(--text-soft); margin-top: 2px; font-weight: 300; }
+  .ach-progress-bg { height: 3px; background: var(--border); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+  .ach-progress-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+  .ach-count { font-size: 10px; font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+
+  /* MOOD CHART (NEW) */
+  .mood-chart-container { overflow-x: auto; }
+  .mood-chart { display: flex; gap: 6px; align-items: flex-end; padding: 8px 4px; min-width: 0; }
+  .mood-bar-item { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; min-width: 28px; }
+  .mood-bar {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    min-height: 4px;
+    transition: height 0.6s ease;
+  }
+  .mood-bar-label { font-size: 9px; color: var(--text-soft); font-weight: 500; }
+
+  /* MODALS */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-sheet {
+    background: var(--surface);
+    width: 100%;
+    max-width: 430px;
+    border-radius: 24px 24px 0 0;
+    padding: 24px 20px 36px;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .modal-overlay.open .modal-sheet { transform: translateY(0); }
+  .modal-handle { width: 40px; height: 4px; background: var(--border-mid); border-radius: 4px; margin: 0 auto 20px; }
+  .modal-center {
+    background: var(--surface);
+    width: calc(100% - 40px);
+    max-width: 390px;
+    border-radius: var(--radius);
+    padding: 22px;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    align-self: center;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .modal-overlay.open .modal-center { transform: scale(1); }
+  .modal-h { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .modal-sub { font-size: 12px; color: var(--text-soft); margin-bottom: 16px; font-weight: 300; }
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--text-mid);
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--border); }
+  .emergency-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    margin-bottom: 8px;
+    transition: all 0.2s;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+  }
+  .emergency-option:hover { border-color: var(--rose); background: var(--rose-light); }
+  .emergency-option:active { transform: scale(0.98); }
+  .emergency-option .opt-icon { font-size: 22px; flex-shrink: 0; }
+  .emergency-option .opt-text { flex: 1; }
+  .emergency-option .opt-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .emergency-option .opt-sub { font-size: 10.5px; color: var(--text-soft); margin-top: 2px; font-weight: 300; }
+
+  /* INPUT */
+  .form-label { font-size: 11px; font-weight: 600; color: var(--text-mid); margin-bottom: 5px; display: block; }
+  .form-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+  .form-input:focus { border-color: var(--rose); background: white; }
+  .btn-row { display: flex; gap: 8px; margin-top: 4px; }
+
+  /* TOAST */
+  #toast-container {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+    width: 280px;
+  }
+  .toast {
+    background: var(--text);
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 100px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: all 0.25s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.success { background: #059669; }
+  .toast.info { background: var(--lavender); }
+  .toast.warning { background: var(--amber); color: white; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 10px 8px 20px;
+    z-index: 100;
+  }
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: var(--radius-sm);
+  }
+  .nav-btn i { font-size: 18px; color: var(--text-soft); transition: color 0.2s; }
+  .nav-btn span { font-size: 9.5px; font-weight: 600; color: var(--text-soft); transition: color 0.2s; letter-spacing: 0.2px; }
+  .nav-btn.active i { color: var(--rose); }
+  .nav-btn.active span { color: var(--rose); }
+  .nav-btn:hover i, .nav-btn:hover span { color: var(--text-mid); }
+  .nav-btn.active:hover i, .nav-btn.active:hover span { color: var(--rose); }
+
+  /* SECTION TITLES */
+  .section-top { text-align: center; margin-bottom: 20px; }
+  .section-badge {
+    display: inline-block;
+    font-size: 9.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+  }
+  .badge-rose { background: var(--rose-light); color: var(--rose); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-lavender { background: var(--lavender-light); color: var(--lavender); }
+  .section-top h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text); }
+  .section-top p { font-size: 12px; color: var(--text-soft); margin-top: 4px; font-weight: 300; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border-mid);
+    border-radius: var(--radius);
+    padding: 32px 20px;
+    text-align: center;
+  }
+  .empty-state i { font-size: 28px; color: var(--border-mid); margin-bottom: 8px; }
+  .empty-state p { font-size: 12px; color: var(--text-soft); line-height: 1.6; font-weight: 300; }
+
+  /* MOOD WEEKLY (NEW) */
+  .mood-week { display: flex; gap: 6px; margin-bottom: 14px; }
+  .mood-week-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .mood-week-bar-bg { width: 100%; height: 60px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: flex-end; overflow: hidden; }
+  .mood-week-bar { width: 100%; background: var(--rose-mid); border-radius: 6px 6px 0 0; transition: height 0.5s ease; }
+  .mood-week-label { font-size: 9px; font-weight: 600; color: var(--text-soft); }
+  .mood-week-emoji { font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <p>Ruang Nyamanmu</p>
+    <h1>KiyaApp ✨</h1>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <span id="sync-status" class="status-pill">
+      <span class="status-dot"></span> Terhubung
+    </span>
+    <button class="reload-btn" id="reload-btn" onclick="reloadAllData()" title="Refresh">
+      <i class="fa-solid fa-rotate-right" style="font-size:13px;"></i>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- BERANDA -->
+<div class="section active" id="section-beranda">
+  <div class="greeting-card">
+    <h2>Halo, Kiya Sayang! 👋</h2>
+    <p>Apapun yang kamu rasakan hari ini, perasaan itu valid. Abang selalu ada untuk mendengarmu.</p>
+    <div class="quote-box">
+      <i class="fa-solid fa-quote-left" style="font-size:12px;"></i>
+      <span id="quote-hari-ini">Tersenyumlah bukan karena dunia ini sempurna, melainkan karena kamu kuat melewati setiap tantangannya.</span>
+    </div>
+  </div>
+
+  <p class="section-label">Gimana mood-mu hari ini?</p>
+  <div class="mood-grid" id="mood-grid-home">
+    <button class="mood-btn" onclick="selectMood('Bahagia','😊',this)"><span class="emoji">😊</span><span>Bahagia</span></button>
+    <button class="mood-btn" onclick="selectMood('Semangat','🤩',this)"><span class="emoji">🤩</span><span>Ceria</span></button>
+    <button class="mood-btn" onclick="selectMood('Tenang','😌',this)"><span class="emoji">😌</span><span>Tenang</span></button>
+    <button class="mood-btn" onclick="selectMood('Sedih','😢',this)"><span class="emoji">😢</span><span>Sedih</span></button>
+    <button class="mood-btn" onclick="selectMood('Lelah','😴',this)"><span class="emoji">😴</span><span>Lelah</span></button>
+  </div>
+
+  <div class="pesan-banner">
+    <div class="pesan-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+    <div>
+      <h4>Pesan Hangat dari Abang</h4>
+      <p id="pesan-semangat-utama">Memuat pesan cinta...</p>
+    </div>
+  </div>
+
+  <!-- DAILY CHECK-IN (NEW FEATURE) -->
+  <div class="checkin-card">
+    <div class="checkin-title">✔️ Daily Check-in Kiya</div>
+    <div class="checkin-list" id="checkin-list"></div>
+    <div class="checkin-progress">
+      <div class="checkin-progress-bar-bg">
+        <div class="checkin-progress-bar" id="checkin-bar" style="width:0%"></div>
+      </div>
+      <div class="checkin-progress-text" id="checkin-text">0 dari 5 selesai</div>
+    </div>
+  </div>
+
+  <button class="emergency-btn" onclick="openEmergencyModal()">
+    <i class="fa-solid fa-heart-pulse"></i>
+    Lagi Nggak Baik-baik Saja?
+  </button>
+</div>
+
+<!-- DIARY -->
+<div class="section" id="section-diary">
+  <div class="section-top">
+    <span class="section-badge badge-rose">Curhatan</span>
+    <h2>Buku Harian Kiya 📝</h2>
+    <p>Tumpahkan semua yang ada di hatimu di sini.</p>
+  </div>
+
+  <div class="card">
+    <p class="section-label" style="margin-bottom:8px;">Mood saat ini:</p>
+    <div class="diary-mood-row">
+      <button class="diary-mood-btn selected" onclick="setDiaryMood('😊',this)">😊</button>
+      <button class="diary-mood-btn" onclick="setDiaryMood('🤩',this)">🤩</button>
+      <button class="diary-mood-btn" onclick="setDiaryMood('😌',this)">😌</button>
+      <button class="diary-mood-btn" onclick="setDiaryMood('😢',this)">😢</button>
+      <button class="diary-mood-btn" onclick="setDiaryMood('😴',this)">😴</button>
+      <button class="diary-mood-btn" onclick="setDiaryMood('😡',this)">😡</button>
+    </div>
+    <textarea id="diary-text" class="diary-textarea" rows="5" placeholder="Kiya bebas tumpahkan semuanya di sini... ceritamu aman di sini ❤️"></textarea>
+    <button class="btn-primary" onclick="submitDiary()">Simpan Curhatan 💌</button>
+  </div>
+
+  <!-- AI CHAT CURHAT (NEW FEATURE) -->
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+      <i class="fa-solid fa-robot" style="color:var(--lavender);font-size:16px;"></i>
+      <span style="font-size:13px;font-weight:600;color:var(--text);">Ngobrol dengan AI Abang</span>
+      <span style="font-size:9px;background:var(--lavender-light);color:var(--lavender);padding:2px 8px;border-radius:100px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Beta</span>
+    </div>
+    <p style="font-size:11.5px;color:var(--text-soft);margin-bottom:12px;font-weight:300;line-height:1.6;">Curhat ke AI yang selalu dengerin kamu kapanpun.</p>
+    <div class="chat-container" id="chat-container">
+      <div class="chat-bubble ai">Halo Kiya! Aku di sini untuk dengerin kamu. Mau cerita apa hari ini? 💕</div>
+    </div>
+    <div class="chat-input-row">
+      <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ketik perasaanmu..." onkeydown="handleChatKey(event)"></textarea>
+      <button class="chat-send-btn" id="chat-send-btn" onclick="sendChatMessage()">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <p class="section-label">Riwayat Curhat</p>
+  <div id="diary-timeline">
+    <div class="empty-state"><i class="fa-solid fa-book-open"></i><p>Buku harian masih kosong.<br>Tulis curhatanmu yang pertama!</p></div>
+  </div>
+</div>
+
+<!-- UNTUK KIYA -->
+<div class="section" id="section-untuk-kiya">
+  <div class="section-top">
+    <span class="section-badge badge-rose">Kado Spesial</span>
+    <h2>Hanya Untuk Kiya ✨</h2>
+    <p>Sudut cinta dari Abang untuk menemani harimu.</p>
+  </div>
+
+  <p class="section-label">Surat Hangat dari Abang ✉️</p>
+  <div id="letters-container"></div>
+
+  <!-- TTS -->
+  <div class="tts-box">
+    <h3><i class="fa-solid fa-microphone-lines" style="color:var(--lavender);"></i> Bisikan Suara Abang</h3>
+    <p>Ketik pesan yang ingin Kiya dengar, lalu tekan tombol di bawah untuk mendengarkan suaranya.</p>
+    <textarea class="tts-textarea" id="tts-input-text" rows="2" placeholder="Ketik apa yang ingin Kiya dengar dari Abang..."></textarea>
+    <div class="tts-btns">
+      <button class="btn-lavender" id="generate-tts-btn" onclick="generateVoiceNote()">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Buat Suara Abang
+      </button>
+      <button class="play-btn" id="play-tts-btn" onclick="toggleVoiceNotePlayback()" disabled title="Play / Pause">
+        <i class="fa-solid fa-play" id="play-tts-icon"></i>
+      </button>
+    </div>
+    <div class="audio-bar" id="audio-wave-container">
+      <span class="audio-bar-label"><i class="fa-solid fa-circle" style="font-size:6px;animation:pulse 1s infinite;"></i> Suara Siap!</span>
+      <div class="audio-progress-bg"><div class="audio-progress-fill" id="audio-progress-bar"></div></div>
+      <span class="audio-timer" id="audio-timer">0:00</span>
+    </div>
+  </div>
+
+  <!-- MEMORY WALL -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+    <p class="section-label" style="margin-bottom:0;">Memory Wall 📸</p>
+    <button onclick="openAddMemoryModal()" style="background:none;border:none;cursor:pointer;font-size:11px;font-weight:600;color:var(--rose);display:flex;align-items:center;gap:4px;font-family:inherit;">
+      <i class="fa-solid fa-plus"></i> Tambah
+    </button>
+  </div>
+  <div class="memory-grid" id="memory-wall-grid"></div>
+</div>
+
+<!-- HEALING -->
+<div class="section" id="section-healing">
+  <div class="section-top">
+    <span class="section-badge badge-teal">Tempat Teduh</span>
+    <h2>Ruang Tenang Kiya 🧘‍♀️</h2>
+    <p>Atur napas, tenangkan pikiran, dan nikmati waktu heningmu.</p>
+  </div>
+
+  <!-- BREATHING -->
+  <div class="breath-widget">
+    <h3>Latihan Napas Box Breathing</h3>
+    <p>Ikuti gerakan bola untuk melatih pernapasanmu dengan tenang.</p>
+    <div class="breath-ring-outer">
+      <div class="breath-ring" id="breath-ring">
+        <div class="breath-ring-inner"></div>
+      </div>
+      <span class="breath-action" id="breath-action-text">Siap</span>
+    </div>
+    <div class="breath-steps">
+      <span class="breath-step" id="step-inhale">1. Tarik</span>
+      <span class="breath-step" id="step-hold1">2. Tahan</span>
+      <span class="breath-step" id="step-exhale">3. Hembus</span>
+      <span class="breath-step" id="step-hold2">4. Tenang</span>
+    </div>
+    <div style="margin-top:16px;">
+      <button class="btn-teal" id="breath-control-btn" onclick="toggleBreathingGuide()">
+        <i class="fa-solid fa-play" id="breath-icon"></i> Mulai Latihan
+      </button>
+    </div>
+  </div>
+
+  <!-- SOUNDS -->
+  <p class="section-label">Musik & Suara Penenang 🎵</p>
+  <div style="margin-bottom:14px;">
+    <div class="sound-card">
+      <span class="sound-icon">🌧️</span>
+      <div class="sound-info">
+        <h4>Hujan Lembut</h4>
+        <p>Menghilangkan kebisingan</p>
+      </div>
+      <button class="sound-play-btn" onclick="toggleAudioStream('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',this)">
+        <i class="fa-solid fa-play"></i>
+      </button>
+    </div>
+    <div class="sound-card">
+      <span class="sound-icon">🎹</span>
+      <div class="sound-info">
+        <h4>Peaceful Piano</h4>
+        <p>Membantu tidur lebih nyenyak</p>
+      </div>
+      <button class="sound-play-btn" onclick="toggleAudioStream('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',this)">
+        <i class="fa-solid fa-play"></i>
+      </button>
+    </div>
+    <div class="sound-card">
+      <span class="sound-icon">🌊</span>
+      <div class="sound-info">
+        <h4>Ombak Samudra</h4>
+        <p>Rileksasi mendalam</p>
+      </div>
+      <button class="sound-play-btn" onclick="toggleAudioStream('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',this)">
+        <i class="fa-solid fa-play"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- AFFIRMATION (NEW) -->
+  <p class="section-label">Afirmasi Hari Ini 🌸</p>
+  <div style="margin-bottom:14px;" id="affirmation-cards"></div>
+
+  <!-- QUOTE -->
+  <div class="quote-healing">
+    <p id="healing-quote">"Tidak apa-apa jika hari ini hanya diisi dengan bertahan. Terkadang, itu pun sudah prestasi luar biasa."</p>
+    <button onclick="rollNewQuote()"><i class="fa-solid fa-rotate-left"></i> Ganti Kutipan</button>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="section" id="section-progress">
+  <div class="section-top">
+    <span class="section-badge badge-amber">Statistik Hati</span>
+    <h2>Jejak Perjalanan Kiya 📈</h2>
+    <p>Melihat seberapa kuat Kiya bertahan setiap harinya.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val" id="stat-diary">0</div>
+      <div class="stat-label">Total Curhat</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-streak">0</div>
+      <div class="stat-label">Hari Beruntun</div>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <span style="font-size:13px;font-weight:600;color:var(--text);" id="calendar-title">Mei 2026</span>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#F87171;display:inline-block;"></span>
+        <span style="width:8px;height:8px;border-radius:50%;background:#FBBF24;display:inline-block;"></span>
+        <span style="width:8px;height:8px;border-radius:50%;background:#34D399;display:inline-block;"></span>
+        <span style="width:8px;height:8px;border-radius:50%;background:#60A5FA;display:inline-block;"></span>
+      </div>
+    </div>
+    <div class="calendar-grid-header">
+      <div class="cal-day-label">Min</div>
+      <div class="cal-day-label">Sen</div>
+      <div class="cal-day-label">Sel</div>
+      <div class="cal-day-label">Rab</div>
+      <div class="cal-day-label">Kam</div>
+      <div class="cal-day-label">Jum</div>
+      <div class="cal-day-label">Sab</div>
+    </div>
+    <div class="calendar-grid" id="calendar-grid"></div>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <p class="section-label">Pencapaian Hebat Kiya 🏆</p>
+  <div id="achievements-list"></div>
+</div>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="tab-beranda" onclick="switchTab('beranda')">
+    <i class="fa-solid fa-house"></i><span>Beranda</span>
+  </button>
+  <button class="nav-btn" id="tab-diary" onclick="switchTab('diary')">
+    <i class="fa-solid fa-book-open"></i><span>Diary</span>
+  </button>
+  <button class="nav-btn" id="tab-untuk-kiya" onclick="switchTab('untuk-kiya')">
+    <i class="fa-solid fa-heart"></i><span>Untuk Kiya</span>
+  </button>
+  <button class="nav-btn" id="tab-healing" onclick="switchTab('healing')">
+    <i class="fa-solid fa-wind"></i><span>Healing</span>
+  </button>
+  <button class="nav-btn" id="tab-progress" onclick="switchTab('progress')">
+    <i class="fa-solid fa-chart-line"></i><span>Progress</span>
+  </button>
+</nav>
+
+<!-- EMERGENCY MODAL -->
+<div class="modal-overlay" id="emergency-modal" onclick="handleOverlayClick(event,'emergency-modal')">
+  <div class="modal-sheet" style="position:relative;">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('emergency-modal')"><i class="fa-solid fa-xmark"></i></button>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+      <div style="width:36px;height:36px;background:var(--rose-light);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--rose);"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div>
+        <div style="font-size:16px;font-weight:600;color:var(--text);">Penyelamat Darurat 💖</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-mid);background:var(--rose-light);border-radius:var(--radius-sm);padding:12px;margin-bottom:16px;line-height:1.7;font-weight:300;border:1px solid rgba(244,63,94,0.12);">
+      Kiya, menarik napas dalam-dalam tidak mengubah badai, tapi menenangkan ombak di dadamu. Abang ada di sini. Pilih sesuai kebutuhanmu:
+    </p>
+    <button class="emergency-option" onclick="triggerEmergencyAction('breathe')">
+      <span class="opt-icon">🧘‍♀️</span>
+      <div class="opt-text">
+        <div class="opt-title">Butuh Panduan Napas Tenang</div>
+        <div class="opt-sub">Ikuti latihan pernapasan bersama Kiya</div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-soft);font-size:11px;"></i>
+    </button>
+    <button class="emergency-option" onclick="triggerEmergencyAction('abang')">
+      <span class="opt-icon">🎙️</span>
+      <div class="opt-text">
+        <div class="opt-title">Dengar Suara Abang</div>
+        <div class="opt-sub">Dengarkan pesan hangat dengan suara AI</div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-soft);font-size:11px;"></i>
+    </button>
+    <button class="emergency-option" onclick="triggerEmergencyAction('curhat')">
+      <span class="opt-icon">💬</span>
+      <div class="opt-text">
+        <div class="opt-title">Ngobrol atau Venting</div>
+        <div class="opt-sub">Tulis semua yang ada di pikiranmu</div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-soft);font-size:11px;"></i>
+    </button>
+    <button class="emergency-option" onclick="triggerEmergencyAction('affirmasi')">
+      <span class="opt-icon">🌸</span>
+      <div class="opt-text">
+        <div class="opt-title">Baca Afirmasi Positif</div>
+        <div class="opt-sub">Kata-kata penyemangat yang kamu butuhkan</div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-soft);font-size:11px;"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ADD MEMORY MODAL -->
+<div class="modal-overlay" id="memory-modal" onclick="handleOverlayClick(event,'memory-modal')">
+  <div class="modal-center">
+    <div class="modal-h"><i class="fa-solid fa-camera" style="color:var(--rose);font-size:16px;"></i> Tambah Kenangan</div>
+    <p class="modal-sub">Abadikan momen berharga di Memory Wall-mu.</p>
+    <label class="form-label">Cerita kenangan:</label>
+    <input type="text" id="memory-text" class="form-input" placeholder="Tuliskan momen berharga ini...">
+    <label class="form-label">URL Gambar (opsional):</label>
+    <input type="text" id="memory-image-url" class="form-input" placeholder="https://...">
+    <p style="font-size:10px;color:var(--text-soft);margin-top:-8px;margin-bottom:12px;font-weight:300;">Gunakan link gambar dari Unsplash, Pinterest, dll.</p>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="closeModal('memory-modal')">Batal</button>
+      <button class="btn-primary" style="flex:1;" onclick="submitNewMemory()">Simpan Kenangan</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<script>
+const API_KEY = "";
+
+// State
+let localState = {
+  moods: [],
+  diary: [],
+  memories: [
+    { tanggal: new Date().toLocaleDateString('id-ID'), keterangan: "Melihat pelangi di sore hari yang damai 🌈", image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500" },
+    { tanggal: new Date().toLocaleDateString('id-ID'), keterangan: "Makan es krim strawberry bareng keluarga 🍓", image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=500" }
+  ],
+  messages: [
+    { tanggal: "17/5/2026", pesan: "Kiya, jangan lupa makan teratur ya. Abang selalu mendoakan yang terbaik buat Kiya. Semangat terus! 💪" },
+    { tanggal: "16/5/2026", pesan: "Kiya, jika dunia terasa begitu bising hari ini, tutup matamu sejenak dan ingat bahwa kamu sangat disayangi. 💖" },
+    { tanggal: "15/5/2026", pesan: "Kamu berhasil melewati hari ini dengan luar biasa. Tidur yang nyenyak ya Kiya manis. 🌟" }
+  ],
+  checkins: {},
+  chatHistory: []
+};
+
+let isGASAvailable = false;
+let selectedDiaryMood = '😊';
+let isBreathingActive = false;
+let breathingTimer = null;
+let breathStep = 0;
+let currentAudioSource = null;
+let currentAudioButton = null;
+let voiceNoteAudio = null;
+let activeVoiceNoteUrl = null;
+let isChatLoading = false;
+
+const DAILY_CHECKINS = [
+  "💧 Sudah minum air yang cukup",
+  "🍽️ Sudah makan dengan baik",
+  "🌤️ Keluar dan menghirup udara segar",
+  "📵 Istirahat dari media sosial sejenak",
+  "😴 Tidur yang cukup tadi malam"
+];
+
+const QUOTES = [
+  "Kamu tidak perlu menjadi sempurna untuk disayangi. Keberadaanmu saja sudah cukup berharga.",
+  "Napas dulu yuk. Langit tidak selalu mendung, dan hatimu pun tidak akan selalu merasa berat.",
+  "Abang bangga sekali sama Kiya. Kamu telah berjuang sejauh ini dengan sangat mengesankan.",
+  "Terkadang, langkah terkecil ke depan adalah kemenangan terbesar hari ini.",
+  "Beri dirimu waktu. Istirahat bukanlah tanda menyerah, melainkan bagian dari penyembuhan.",
+  "Setiap hari yang kamu lewati adalah bukti betapa kuatnya kamu.",
+  "Hatimu adalah tempat yang indah, jaga ia dengan kelembutan."
+];
+
+const AFFIRMATIONS = [
+  "Aku layak dicintai dan bahagia 💗",
+  "Aku kuat menghadapi hari ini 💪",
+  "Perasaanku valid dan aku tidak sendiri 🤝",
+  "Setiap langkah kecilku berarti 🌱",
+  "Aku cukup, aku berharga, aku luar biasa ✨"
+];
+
+// INIT
+window.onload = () => {
+  loadStateFromLocalStorage();
+  checkGASStatus();
+  reloadAllData();
+  rollNewQuote();
+  renderCheckins();
+  renderAffirmations();
+};
+
+function loadStateFromLocalStorage() {
+  const saved = localStorage.getItem('kiya_v2_state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      localState = Object.assign(localState, parsed);
+    } catch(e) {}
+  }
+}
+
+function saveState() {
+  localStorage.setItem('kiya_v2_state', JSON.stringify(localState));
+}
+
+function checkGASStatus() {
+  isGASAvailable = typeof google !== 'undefined' && google.script && google.script.run;
+  const el = document.getElementById('sync-status');
+  if (!isGASAvailable) {
+    el.style.background = '#FFFBEB';
+    el.style.color = '#92400E';
+    el.innerHTML = '<span class="status-dot" style="background:#F59E0B;"></span> Lokal';
+  }
+}
+
+function reloadAllData() {
+  const btn = document.getElementById('reload-btn');
+  btn.classList.add('spinning');
+  setTimeout(() => btn.classList.remove('spinning'), 800);
+
+  if (isGASAvailable) {
+    google.script.run.withSuccessHandler(d => { if(d&&d.length) { localState.moods=d; saveState(); renderCalendar(); } }).getMoods();
+    google.script.run.withSuccessHandler(d => { if(d&&d.length) { localState.diary=d; saveState(); renderTimeline(); renderStats(); renderAchievements(); } else { renderTimeline(); } }).getDiary();
+    google.script.run.withSuccessHandler(d => { if(d&&d.length) { localState.messages=d; saveState(); renderMessages(); } else { renderMessages(); } }).getMessages();
+    google.script.run.withSuccessHandler(d => { if(d&&d.length) { localState.memories=d; saveState(); renderMemoryWall(); } else { renderMemoryWall(); } }).getMemories();
+  } else {
+    renderTimeline();
+    renderMessages();
+    renderMemoryWall();
+    renderCalendar();
+    renderAchievements();
+    renderStats();
+  }
+
+  setTimeout(() => {
+    document.getElementById('pesan-semangat-utama').textContent = localState.messages[0]?.pesan || "Tetap semangat dan bahagia hari ini ya Kiya! ❤️";
+    if (localState.messages[0]?.pesan) {
+      document.getElementById('tts-input-text').value = localState.messages[0].pesan;
+    }
+  }, 200);
+}
+
+// TOAST
+function showToast(msg, type = 'success') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  requestAnimationFrame(() => { requestAnimationFrame(() => t.classList.add('show')); });
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 300);
+  }, 2500);
+}
+
+// TAB SWITCHING
+function switchTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(`section-${id}`).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+  document.querySelector('main').scrollTop = 0;
+
+  if (id === 'diary') renderTimeline();
+  if (id === 'untuk-kiya') { renderMessages(); renderMemoryWall(); }
+  if (id === 'progress') { renderCalendar(); renderAchievements(); renderStats(); }
+}
+
+// MOOD
+function selectMood(name, emoji, btn) {
+  document.querySelectorAll('#mood-grid-home .mood-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  showToast(`Mood "${emoji} ${name}" dicatat!`, 'info');
+
+  if (isGASAvailable) {
+    google.script.run.withSuccessHandler(res => {
+      if (res?.success) { showToast('Tersimpan di Cloud! ☁️'); reloadAllData(); }
+    }).saveMood(name, `Mood Cepat: ${emoji}`);
+  } else {
+    localState.moods.unshift({ tanggal: new Date().toISOString(), mood: name, catatan: `Mood Cepat: ${emoji}` });
+    saveState();
+    renderCalendar();
+    showToast('Tersimpan!');
+  }
+}
+
+// DIARY MOOD
+function setDiaryMood(emoji, btn) {
+  selectedDiaryMood = emoji;
+  document.querySelectorAll('.diary-mood-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+// SUBMIT DIARY
+function submitDiary() {
+  const content = document.getElementById('diary-text').value.trim();
+  if (!content) { showToast('Tulis curhatanmu dulu ya...', 'warning'); return; }
+
+  if (isGASAvailable) {
+    google.script.run.withSuccessHandler(res => {
+      if (res?.success) {
+        document.getElementById('diary-text').value = '';
+        showToast('Buku harian terupdate! 📖');
+        reloadAllData();
+      }
+    }).saveDiary(content, selectedDiaryMood);
+  } else {
+    localState.diary.unshift({ tanggal: new Date().toISOString(), mood: selectedDiaryMood, isi: content });
+    localState.moods.unshift({ tanggal: new Date().toISOString(), mood: selectedDiaryMood, catatan: content.substring(0,40) });
+    saveState();
+    document.getElementById('diary-text').value = '';
+    showToast('Tersimpan di buku harian! 💌');
+    renderTimeline();
+    renderStats();
+    renderAchievements();
+    renderCalendar();
+  }
+}
+
+// RENDER TIMELINE
+function renderTimeline() {
+  const container = document.getElementById('diary-timeline');
+  if (!localState.diary.length) {
+    container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-book-open"></i><p>Buku harian masih kosong.<br>Tulis curhatanmu yang pertama!</p></div>`;
+    return;
+  }
+  container.innerHTML = localState.diary.map(item => {
+    const d = new Date(item.tanggal);
+    const fmt = isNaN(d) ? item.tanggal : d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    return `<div class="timeline-item">
+      <div class="timeline-header">
+        <span class="timeline-date">${fmt}</span>
+        <span class="timeline-emoji">${item.mood}</span>
+      </div>
+      <div class="timeline-content">${escHtml(item.isi)}</div>
+    </div>`;
+  }).join('');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// RENDER MESSAGES
+function renderMessages() {
+  const c = document.getElementById('letters-container');
+  if (!localState.messages.length) {
+    c.innerHTML = `<div class="empty-state"><i class="fa-solid fa-envelope"></i><p>Belum ada surat dari Abang.</p></div>`;
+    return;
+  }
+  c.innerHTML = localState.messages.map((msg, i) => `
+    <div class="letter-card">
+      <div class="letter-num">#${localState.messages.length - i}</div>
+      <div class="letter-label">Pesan Semangat</div>
+      <div class="letter-text">${escHtml(msg.pesan)}</div>
+      <div class="letter-footer">
+        <span class="letter-date">${msg.tanggal}</span>
+        <button class="copy-btn" onclick="copyText(${JSON.stringify(msg.pesan)})"><i class="fa-solid fa-copy"></i> Salin</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function copyText(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('Pesan tersalin!'));
+  } else {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('Pesan tersalin!');
+  }
+}
+
+// MEMORY WALL
+function renderMemoryWall() {
+  const c = document.getElementById('memory-wall-grid');
+  if (!localState.memories.length) {
+    c.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fa-solid fa-images"></i><p>Memory wall masih kosong.</p></div>`;
+    return;
+  }
+  c.innerHTML = localState.memories.map(m => `
+    <div class="memory-card">
+      <img class="memory-img" src="${escHtml(m.image)}" alt="Kenangan" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400'">
+      <div class="memory-info">
+        <div class="memory-text">${escHtml(m.keterangan)}</div>
+        <div class="memory-date">${m.tanggal}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openAddMemoryModal() { openModal('memory-modal'); }
+
+function submitNewMemory() {
+  const text = document.getElementById('memory-text').value.trim();
+  let url = document.getElementById('memory-image-url').value.trim() || 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500';
+  if (!text) { showToast('Isi cerita kenangan dulu ya...', 'warning'); return; }
+
+  if (isGASAvailable) {
+    google.script.run.withSuccessHandler(res => {
+      if(res?.success) { closeModal('memory-modal'); showToast('Kenangan tersimpan! 📸'); reloadAllData(); }
+    }).addMemory(text, url);
+  } else {
+    localState.memories.unshift({ tanggal: new Date().toLocaleDateString('id-ID'), keterangan: text, image: url });
+    saveState();
+    closeModal('memory-modal');
+    document.getElementById('memory-text').value = '';
+    document.getElementById('memory-image-url').value = '';
+    showToast('Kenangan tersimpan! 📸');
+    renderMemoryWall();
+  }
+}
+
+// TTS
+async function generateVoiceNote() {
+  const text = document.getElementById('tts-input-text').value.trim();
+  if (!text) { showToast('Ketik teks yang ingin didengar ya...', 'warning'); return; }
+
+  const genBtn = document.getElementById('generate-tts-btn');
+  const playBtn = document.getElementById('play-tts-btn');
+  genBtn.disabled = true;
+  genBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menghasilkan...';
+  showToast('AI sedang memproses suara...', 'info');
+
+  try {
+    const res = await callGeminiTTS(text);
+    if (res?.audioBase64) {
+      const wavBlob = pcmToWav(res.audioBase64, 24000);
+      if (activeVoiceNoteUrl) URL.revokeObjectURL(activeVoiceNoteUrl);
+      activeVoiceNoteUrl = URL.createObjectURL(wavBlob);
+      voiceNoteAudio = new Audio(activeVoiceNoteUrl);
+      voiceNoteAudio.addEventListener('timeupdate', updateAudioProgress);
+      voiceNoteAudio.addEventListener('ended', onAudioEnded);
+      playBtn.disabled = false;
+      document.getElementById('audio-wave-container').classList.add('visible');
+      showToast('Suara siap diputar! 🎙️');
+    } else throw new Error('No audio data');
+  } catch(e) {
+    useWebSpeechFallback(text);
+  }
+
+  genBtn.disabled = false;
+  genBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Buat Suara Abang';
+}
+
+async function callGeminiTTS(text, retries = 3, delay = 1000) {
+  if (!API_KEY) throw new Error('No API key');
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${API_KEY}`;
+  const payload = {
+    contents: [{ parts: [{ text: `Say warmly and gently in Indonesian: ${text}` }] }],
+    generationConfig: {
+      responseModalities: ["AUDIO"],
+      speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Fenrir" } } }
+    }
+  };
+  for (let i = 0; i < retries; i++) {
+    try {
+      const r = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      if (!r.ok) throw new Error('API error');
+      const data = await r.json();
+      const audioB64 = data.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+      if (audioB64) return { audioBase64: audioB64 };
+    } catch(e) {
+      if (i === retries-1) throw e;
+      await new Promise(r => setTimeout(r, delay));
+      delay *= 2;
+    }
+  }
+  throw new Error('Failed');
+}
+
+function useWebSpeechFallback(text) {
+  if (!('speechSynthesis' in window)) { showToast('Audio tidak didukung di perangkat ini.', 'warning'); return; }
+  showToast('Menggunakan suara alternatif...', 'info');
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'id-ID';
+  u.rate = 0.9;
+  const playBtn = document.getElementById('play-tts-btn');
+  const waveContainer = document.getElementById('audio-wave-container');
+  u.onstart = () => {
+    playBtn.disabled = false;
+    document.getElementById('play-tts-icon').className = 'fa-solid fa-pause';
+    waveContainer.classList.add('visible');
+    document.getElementById('audio-progress-bar').style.width = '50%';
+  };
+  u.onend = () => {
+    document.getElementById('play-tts-icon').className = 'fa-solid fa-play';
+    document.getElementById('audio-progress-bar').style.width = '100%';
+    setTimeout(() => { waveContainer.classList.remove('visible'); document.getElementById('audio-progress-bar').style.width = '0%'; }, 1000);
+  };
+  window.speechSynthesis.speak(u);
+}
+
+function pcmToWav(pcmB64, sampleRate = 24000) {
+  const binary = atob(pcmB64);
+  const len = binary.length;
+  const bytes = new Uint8Array(len);
+  for (let i=0;i<len;i++) bytes[i] = binary.charCodeAt(i);
+  const buf = new ArrayBuffer(44+len);
+  const v = new DataView(buf);
+  const ws = (off,str) => { for (let i=0;i<str.length;i++) v.setUint8(off+i,str.charCodeAt(i)); };
+  ws(0,'RIFF'); v.setUint32(4,36+len,true); ws(8,'WAVE'); ws(12,'fmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,sampleRate,true); v.setUint32(28,sampleRate*2,true);
+  v.setUint16(32,2,true); v.setUint16(34,16,true); ws(36,'data'); v.setUint32(40,len,true);
+  for (let i=0;i<len;i++) v.setUint8(44+i,bytes[i]);
+  return new Blob([buf], {type:'audio/wav'});
+}
+
+function toggleVoiceNotePlayback() {
+  if (!voiceNoteAudio) return;
+  const icon = document.getElementById('play-tts-icon');
+  if (voiceNoteAudio.paused) {
+    voiceNoteAudio.play();
+    icon.className = 'fa-solid fa-pause';
+  } else {
+    voiceNoteAudio.pause();
+    icon.className = 'fa-solid fa-play';
+  }
+}
+
+function updateAudioProgress() {
+  if (!voiceNoteAudio || !voiceNoteAudio.duration) return;
+  const pct = (voiceNoteAudio.currentTime / voiceNoteAudio.duration) * 100;
+  document.getElementById('audio-progress-bar').style.width = `${pct}%`;
+  const mins = Math.floor(voiceNoteAudio.currentTime / 60);
+  const secs = Math.floor(voiceNoteAudio.currentTime % 60).toString().padStart(2,'0');
+  document.getElementById('audio-timer').textContent = `${mins}:${secs}`;
+}
+
+function onAudioEnded() {
+  document.getElementById('play-tts-icon').className = 'fa-solid fa-play';
+  document.getElementById('audio-progress-bar').style.width = '0%';
+  document.getElementById('audio-timer').textContent = '0:00';
+}
+
+// AI CHAT (NEW FEATURE)
+async function sendChatMessage() {
+  if (isChatLoading) return;
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  addChatBubble(text, 'user');
+  isChatLoading = true;
+  document.getElementById('chat-send-btn').disabled = true;
+
+  const typingId = addTypingBubble();
+  localState.chatHistory.push({ role: 'user', content: text });
+
+  try {
+    const systemPrompt = `Kamu adalah AI yang berperan sebagai "Abang" — sosok kakak laki-laki yang penyayang, hangat, suportif, dan selalu ada untuk "Kiya" (adik perempuannya). Gunakan bahasa Indonesia yang casual, lembut, dan empatik. Jadilah pendengar yang baik. Jangan kasih saran yang terlalu panjang. Maksimum 2-3 kalimat per respons. Gunakan emoji sesekali untuk kehangatan.`;
+
+    const messages = [
+      ...localState.chatHistory.slice(-8).map(h => ({
+        role: h.role === 'user' ? 'user' : 'assistant',
+        content: h.content
+      }))
+    ];
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 200,
+        system: systemPrompt,
+        messages
+      })
+    });
+
+    const data = await res.json();
+    removeTypingBubble(typingId);
+
+    const reply = data.content?.[0]?.text || 'Maaf, Abang lagi susah nyambung. Coba lagi nanti ya Kiya sayang. 💕';
+    addChatBubble(reply, 'ai');
+    localState.chatHistory.push({ role: 'assistant', content: reply });
+    if (localState.chatHistory.length > 20) localState.chatHistory = localState.chatHistory.slice(-16);
+
+  } catch(e) {
+    removeTypingBubble(typingId);
+    const fallbacks = [
+      "Abang dengerin Kiya kok. Cerita lebih banyak ya 💕",
+      "Perasaan Kiya sangat valid. Abang selalu di sini 🤗",
+      "Kamu nggak sendirian, Kiya. Abang bangga sama kamu ❤️"
+    ];
+    const reply = fallbacks[Math.floor(Math.random() * fallbacks.length)];
+    addChatBubble(reply, 'ai');
+  }
+
+  isChatLoading = false;
+  document.getElementById('chat-send-btn').disabled = false;
+}
+
+function addChatBubble(text, type) {
+  const container = document.getElementById('chat-container');
+  const div = document.createElement('div');
+  div.className = `chat-bubble ${type}`;
+  div.textContent = text;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return div;
+}
+
+function addTypingBubble() {
+  const container = document.getElementById('chat-container');
+  const id = 'typing-' + Date.now();
+  const div = document.createElement('div');
+  div.id = id;
+  div.className = 'chat-bubble ai typing';
+  div.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return id;
+}
+
+function removeTypingBubble(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function handleChatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+}
+
+// DAILY CHECK-IN (NEW FEATURE)
+function renderCheckins() {
+  const today = new Date().toDateString();
+  if (localState.checkins?.date !== today) {
+    localState.checkins = { date: today, done: [] };
+    saveState();
+  }
+  const list = document.getElementById('checkin-list');
+  list.innerHTML = DAILY_CHECKINS.map((item, i) => {
+    const done = localState.checkins.done.includes(i);
+    return `<div class="checkin-item ${done?'done':''}" onclick="toggleCheckin(${i},this)">
+      <div class="checkin-checkbox">${done?'<i class="fa-solid fa-check" style="font-size:10px;"></i>':''}</div>
+      <span>${item}</span>
+    </div>`;
+  }).join('');
+  updateCheckinProgress();
+}
+
+function toggleCheckin(idx, el) {
+  const today = new Date().toDateString();
+  if (localState.checkins?.date !== today) localState.checkins = { date: today, done: [] };
+  const arr = localState.checkins.done;
+  const pos = arr.indexOf(idx);
+  if (pos > -1) { arr.splice(pos, 1); } else { arr.push(idx); }
+  saveState();
+  renderCheckins();
+}
+
+function updateCheckinProgress() {
+  const done = localState.checkins?.done?.length || 0;
+  const total = DAILY_CHECKINS.length;
+  const pct = Math.round((done/total)*100);
+  document.getElementById('checkin-bar').style.width = `${pct}%`;
+  document.getElementById('checkin-text').textContent = `${done} dari ${total} selesai${done===total?' — Luar biasa! 🎉':''}`;
+}
+
+// AFFIRMATIONS (NEW)
+function renderAffirmations() {
+  const c = document.getElementById('affirmation-cards');
+  if (!c) return;
+  const today = new Date().getDay();
+  const aff = AFFIRMATIONS[today % AFFIRMATIONS.length];
+  c.innerHTML = `<div style="background:linear-gradient(135deg,#FFF0F3,#F5F3FF);border:1.5px solid rgba(244,63,94,0.12);border-radius:16px;padding:18px 20px;text-align:center;">
+    <div style="font-size:28px;margin-bottom:8px;">🌸</div>
+    <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#1E1B2E;line-height:1.7;">${aff}</p>
+    <p style="font-size:10.5px;color:var(--text-soft);margin-top:8px;font-weight:300;">Afirmasi untukmu hari ini</p>
+  </div>`;
+}
+
+// QUOTE
+function rollNewQuote() {
+  const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  const el1 = document.getElementById('healing-quote');
+  const el2 = document.getElementById('quote-hari-ini');
+  if (el1) el1.textContent = `"${q}"`;
+  if (el2) el2.textContent = q;
+}
+
+// BREATHING (FIXED)
+function toggleBreathingGuide() {
+  const btn = document.getElementById('breath-control-btn');
+  const icon = document.getElementById('breath-icon');
+
+  if (isBreathingActive) {
+    clearInterval(breathingTimer);
+    isBreathingActive = false;
+    btn.className = 'btn-teal';
+    btn.innerHTML = '<i class="fa-solid fa-play" id="breath-icon"></i> Mulai Latihan';
+    document.getElementById('breath-action-text').textContent = 'Siap';
+    document.getElementById('breath-ring').style.transform = 'scale(1)';
+    resetBreathSteps();
+  } else {
+    isBreathingActive = true;
+    btn.className = 'btn-teal btn-stop';
+    btn.innerHTML = '<i class="fa-solid fa-stop" id="breath-icon"></i> Hentikan';
+    breathStep = 0;
+    runBreathCycle();
+    breathingTimer = setInterval(runBreathCycle, 4000);
+  }
+}
+
+function runBreathCycle() {
+  const ring = document.getElementById('breath-ring');
+  const txt = document.getElementById('breath-action-text');
+  resetBreathSteps();
+  const steps = ['step-inhale','step-hold1','step-exhale','step-hold2'];
+  const labels = ['Tarik Napas...','Tahan...','Hembuskan...','Tahan Tenang...'];
+  const scales = ['scale(1.6)','scale(1.6)','scale(1.0)','scale(1.0)'];
+
+  ring.style.transform = scales[breathStep];
+  txt.textContent = labels[breathStep];
+  document.getElementById(steps[breathStep]).classList.add('active');
+  breathStep = (breathStep + 1) % 4;
+}
+
+function resetBreathSteps() {
+  ['step-inhale','step-hold1','step-exhale','step-hold2'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+}
+
+// AUDIO PLAYER
+function toggleAudioStream(url, btn) {
+  if (currentAudioSource === url) {
+    if (window.ambientPlayer && !window.ambientPlayer.paused) {
+      window.ambientPlayer.pause();
+      btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+      btn.classList.remove('playing');
+    } else if (window.ambientPlayer) {
+      window.ambientPlayer.play();
+      btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      btn.classList.add('playing');
+    }
+    return;
+  }
+  if (window.ambientPlayer) {
+    window.ambientPlayer.pause();
+    if (currentAudioButton) {
+      currentAudioButton.innerHTML = '<i class="fa-solid fa-play"></i>';
+      currentAudioButton.classList.remove('playing');
+    }
+  }
+  currentAudioSource = url;
+  currentAudioButton = btn;
+  showToast('Memuat musik penenang...', 'info');
+  window.ambientPlayer = new Audio(url);
+  window.ambientPlayer.loop = true;
+  window.ambientPlayer.play().then(() => {
+    btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+    btn.classList.add('playing');
+    showToast('Musik diputar 🎵');
+  }).catch(() => showToast('Gagal memuat musik.', 'warning'));
+}
+
+// CALENDAR
+function renderCalendar() {
+  const grid = document.getElementById('calendar-grid');
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('calendar-title').textContent = `${months[month]} ${year}`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const totalDays = new Date(year, month+1, 0).getDate();
+  const today = now.getDate();
+
+  grid.innerHTML = '';
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement('div');
+    grid.appendChild(empty);
+  }
+  for (let d = 1; d <= totalDays; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell';
+    if (d === today) cell.classList.add('today');
+    const mood = getMoodForDay(d, month, year);
+    if (mood) {
+      cell.classList.add('has-mood');
+      cell.style.background = mood.color;
+      cell.innerHTML = `${d}<span class="mood-micro">${mood.emoji}</span>`;
+    } else {
+      cell.textContent = d;
+    }
+    grid.appendChild(cell);
+  }
+}
+
+function getMoodForDay(day, month, year) {
+  const moodMap = { 'Bahagia': { color:'#F87171', emoji:'😊' }, 'Semangat': { color:'#FBBF24', emoji:'🤩' }, 'Tenang': { color:'#34D399', emoji:'😌' }, 'Sedih': { color:'#60A5FA', emoji:'😢' }, 'Lelah': { color:'#A78BFA', emoji:'😴' }, 'Marah': { color:'#F97316', emoji:'😡' } };
+  for (const m of localState.moods) {
+    const d = new Date(m.tanggal);
+    if (isNaN(d)) continue;
+    if (d.getDate() === day && d.getMonth() === month && d.getFullYear() === year) {
+      return moodMap[m.mood] || { color:'#F87171', emoji:'😊' };
+    }
+  }
+  return null;
+}
+
+// STATS
+function renderStats() {
+  document.getElementById('stat-diary').textContent = localState.diary.length;
+  const streak = calculateStreak();
+  document.getElementById('stat-streak').textContent = streak;
+}
+
+function calculateStreak() {
+  if (!localState.moods.length && !localState.diary.length) return 0;
+  const all = [...localState.moods, ...localState.diary].map(e => {
+    const d = new Date(e.tanggal);
+    return isNaN(d) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }).filter(Boolean);
+  const unique = [...new Set(all)].sort((a,b) => b-a);
+  let streak = 0;
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  let current = today.getTime();
+  for (const ts of unique) {
+    if (ts === current) { streak++; current -= 86400000; }
+    else if (ts < current) break;
+  }
+  return streak;
+}
+
+// ACHIEVEMENTS
+function renderAchievements() {
+  const c = document.getElementById('achievements-list');
+  const total = localState.diary.length;
+  const totalMoods = localState.moods.length;
+  const list = [
+    { title:'Langkah Awal 🌟', desc:'Tulis curhatan pertamamu', target:1, curr:total, icon:'📝', color:'#F59E0B' },
+    { title:'Konsistensi Jiwa 🌱', desc:'Catat mood sebanyak 3 kali', target:3, curr:totalMoods, icon:'🌿', color:'#10B981' },
+    { title:'Bunga Mekar 🌺', desc:'Lakukan 5 curhat di buku harian', target:5, curr:total, icon:'🌸', color:'#F43F5E' },
+    { title:'Pejuang Tangguh 🏆', desc:'Total 10 aktivitas tercatat', target:10, curr:total+totalMoods, icon:'🏅', color:'#8B5CF6' }
+  ];
+  c.innerHTML = list.map(a => {
+    const pct = Math.min((a.curr/a.target)*100, 100);
+    const done = pct >= 100;
+    return `<div class="achievement ${done?'unlocked':''}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-info">
+        <div class="ach-title">${a.title}</div>
+        <div class="ach-desc">${a.desc}</div>
+        <div class="ach-progress-bg"><div class="ach-progress-fill" style="width:${pct}%;background:${a.color};"></div></div>
+      </div>
+      <span class="ach-count">${done?'✓':a.curr+'/'+a.target}</span>
+    </div>`;
+  }).join('');
+}
+
+// MODALS
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+
+function openEmergencyModal() { openModal('emergency-modal'); }
+
+function triggerEmergencyAction(type) {
+  closeModal('emergency-modal');
+  const actions = {
+    breathe: () => { switchTab('healing'); setTimeout(() => { if (!isBreathingActive) toggleBreathingGuide(); }, 400); },
+    abang: () => switchTab('untuk-kiya'),
+    curhat: () => { switchTab('diary'); setTimeout(() => document.getElementById('diary-text').focus(), 300); },
+    affirmasi: () => { switchTab('healing'); }
+  };
+  if (actions[type]) setTimeout(actions[type], 200);
+}
+</script>
+</body>
+</html>
